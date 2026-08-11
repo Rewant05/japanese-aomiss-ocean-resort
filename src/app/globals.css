@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #020914;
+    color: #F5F9FC;
+    font-feature-settings: "palt" 1;
+  }
+  
+  body {
+    @apply bg-gradient-to-b from-ocean-950 via-ocean-900 to-ocean-950 text-pearl-white min-h-screen selection:bg-aqua-300/30 selection:text-aqua-200 overflow-x-hidden m-0 p-0 font-sans;
+  }
+
+  /* Custom styling for sleek ocean scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #020914;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #103154;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #22D3EE;
+  }
+}
+
+@layer components {
+  /* Marine Glassmorphism card tokens */
+  .marine-panel {
+    @apply bg-ocean-800/75 backdrop-blur-md border border-aqua-300/20 shadow-[0_4px_30px_rgba(4,15,30,0.8)] transition-all duration-300;
+  }
+
+  .marine-card-hover {
+    @apply hover:border-aqua-300/50 hover:shadow-[0_0_28px_rgba(34,211,238,0.2)] hover:-translate-y-1;
+  }
+
+  .marine-navbar {
+    @apply bg-ocean-950/85 backdrop-blur-lg border-b border-aqua-300/15 shadow-xl;
+  }
+
+  /* Gradients & Typography */
+  .aqua-gradient-text {
+    @apply bg-gradient-to-r from-aqua-300 via-teal-200 to-white bg-clip-text text-transparent;
+  }
+
+  .gold-gradient-text {
+    @apply bg-gradient-to-r from-gold-bright via-sand-300 to-amber-200 bg-clip-text text-transparent;
+  }
+
+  .coral-gradient-text {
+    @apply bg-gradient-to-r from-coral-400 via-rose-300 to-pink-200 bg-clip-text text-transparent;
+  }
+
+  .sand-gradient-text {
+    @apply bg-gradient-to-r from-sand-100 via-sand-300 to-pearl-silver bg-clip-text text-transparent;
+  }
+
+  /* Micro badges */
+  .marine-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono tracking-widest uppercase bg-ocean-700/80 text-aqua-300 border border-aqua-300/30 shadow-[0_0_12px_rgba(34,211,238,0.15)];
+  }
+
+  /* Buttons */
+  .btn-aqua {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none bg-gradient-to-r from-aqua-400 via-teal-400 to-aqua-300 text-ocean-950 font-semibold font-serif tracking-wider hover:brightness-110 transition-all duration-300 shadow-[0_0_18px_rgba(34,211,238,0.35)] text-sm sm:text-base;
+  }
+
+  .btn-outline-aqua {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none border border-aqua-300/60 text-aqua-300 bg-transparent hover:bg-aqua-300/10 hover:border-aqua-200 transition-all duration-300 tracking-wider text-sm sm:text-base font-serif;
+  }
+
+  .btn-gold-resort {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none bg-gradient-to-r from-gold-soft via-sand-300 to-gold-dark text-ocean-950 font-bold font-serif tracking-wider hover:brightness-110 transition-all duration-300 shadow-[0_0_15px_rgba(212,178,110,0.3)] text-sm sm:text-base;
+  }
+}
+
+/* Reduce heavy infinite animations on mobile or battery-saving devices */
+@media (max-width: 768px) {
+  .animate-bubble-slow, .animate-bubble-med, .animate-bubble-fast {
+    animation-duration: 25s;
+  }
+  .animate-fish-swim-slow, .animate-fish-swim-med {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
